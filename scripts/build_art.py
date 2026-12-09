@@ -10,22 +10,58 @@ BANNER = ["Turning Ideas into Reality", "Welcome to My Little Corner of GitHub",
           "Experimenting, Creating &amp; Building", "From Random Ideas to Real Projects", "Learning Something New Every Day",
           "Code. Create. Experiment. Repeat."]
 BG, PANEL, LINE, TEXT, MUTED, ACC = "#0B0C0C", "#141616", "#2A2E2C", "#ECEEEC", "#8B918D", "#A9C5A0"
+PORTRAIT = r"""
+---=========+====+++++++++++++++++=========================++++=
+-:::--==+++++++++=++++**+++++++++=++============================
+'..'-++++++++++++**++*csc*****++=+++++=========================-
+   .'+ssc**+++++ccccccssc*cc**c*++-===:':----::--====-========--
+    .'=c##cc*+***csccsscccsscccsc+*+-=:.'.......':-::::'::=====:
+     .':=cs#c+-*ssccssccccsssscccccc+=*: .. . . ..  .     ':'''.
+      ..':=*=:+cssccccs#%%%@@%%%##sc*++*:..''..                 
+=' '''':'''-:-cccc*cs#%%%%%%%%%%%%#s*==**:-=+=-' ...'..'::..    
+:. ....-'.:+'+sc++c#%%%%%%%%%%%%%%%%#*++==...... .  .        ...
+    ..  . +*:*==+ccssss##%%%%%%#sc*++=-:-+.   .            .'''.
+    :...''+c=-.':-::''':-+***+=:'.....' -*-::::'               .
+   .'.--==+c*:-'::.       ....         .=*+++=:'                
+   .'.-===css+ss-.        .=+.         .-=-+++-'.               
+   .'.---+*cc*#%*'       .=#%*:       '..+c*++-:.               
+   .:.==-=**c*s##*:'...':*###ss+:'.':-:..:***+=:'               
+   .'.====*ssccs#s*++=+c#%#c*s%%#c+++-'...+c++=:'               
+   .'.===+=+csccssc***c##sc+=*cssc*+-'....:cc*+:'.              
+   ''.===+===**=+*cscc****+++======-:'':'-=c***:'. .            
+   '''=====*c*+===-=css###%%##sc='.''':-=c*+=:--''..            
+   '''====+csccs#ssccccsssscccc*=''::'.-cc+=***=''..            
+   '''===+cc**sss##%#########ssc+=-::=+ccc*=-=*+::.....         
+   '''==+=*s*s%%%%#s##########s*cs*+*ssc++++--**-:'.......      
+   '''===*c#%%%%%%%cs%########scsccssccs*++*-'=*+:'......... .  
+  .:':--=c##%%%%%%%sc########sscc+=+cs*+ccs%#--==-:...........  
+   '':=+s%####%%%%%c*########scc****ccs#%%%%%%s+-=:'............
+   '.:*s########%sc+cs######sscc*cs##%%%%%%%%%@%s+::'...........
+   ''=#####s*c**+-::-+######ssc+=*c##%%%%%%%%%%%%%c*-:''........
+  .':c####sc*++=:'':::=+*ccc*+===*cs##%%%%%%%%%%%%%%%s*=:'''....
+  .:=####ssc*++='':::::::------=*cs#%%%%%%%%%%%%%%%%%%%%s+:'....
+  .:+####sc**+=:''::----======++cs#%%%%%%%%%%%%%%%%%%%%%%%#c+-:'
+''''=s#ssc***+=:::-=*cc*++++***cs#%%%%%%%%%%%%%%%%%%#%##%%%%%##s
+.'''-*sccc***+--=*cs##%#sssscss##%%%%%%%%%%sc**ccccccc*c###s###%
+..'.::=+===-=--*s###%%%%%%%%%%%%%%%%%%%%%%%s*++==-:'::::-=cs%%##
+:''': .':-. .'+s###%%%%%%%%%%%%%%%%%%%%%%%%%s++++==-'.   .':=*s#
+'''''   .'  :*ccs####%%%%%%%%%%%%%%%%%%%%%%%%s*=====:     ....'-
+          '-*ccss######%%%%%%%%%%%%%%%%%%%%%%%s+=--==.    ......
+ .       :*css##%%%%%%%%%%@@%%%%%%%%%%%%%%%%%%#c=---=-     .....
+ '.     .-cs#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#s*=---=' .. .....
+"""  # ASCII version of the GitHub profile picture
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
 OUT = Path("assets")
 
 
-def svg(name, w, h, title, body):
+def svg(name, w, h, title, body, top=0):
     (OUT / name).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" role="img">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {top} {w} {h}" width="{w}" role="img">'
         f"<title>{title}</title>{body}</svg>", encoding="utf-8")
 
 
-def dots(y=24):
-    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, r, c in ((26, 5, LINE), (44, 5, LINE), (62, 5, ACC)))
-
-
 def banner():
-    w, h, fs, slot = 840, 220, 31, 4.0
+    w, h, fs, slot = 840, 96, 31, 4.0
     total, body = slot * len(BANNER), ""
     for i, line in enumerate(BANNER):
         width = round(len(line.replace("&amp;", "&")) * fs * 0.6)
@@ -43,28 +79,47 @@ def banner():
             ov, ot = "0;1;0;0", f"0;{s:.4f};{s + d:.4f};1"
         base = width if i == 0 else 0
         loop = f'dur="{total}s" repeatCount="indefinite"'
-        body += (f'<clipPath id="c{i}"><rect x="{x:.0f}" y="100" height="60" width="{base}"><animate attributeName="width" values="{ws}" keyTimes="{kt}" {loop}/></rect></clipPath>'
-                 f'<text x="{x:.0f}" y="141" font-family="{MONO}" font-size="{fs}" font-weight="700" fill="url(#ink)" textLength="{width}" lengthAdjust="spacingAndGlyphs" clip-path="url(#c{i})">{line}</text>'
-                 f'<rect x="{x + base + 4:.0f}" y="113" width="3" height="36" fill="{ACC}" opacity="{1 if i == 0 else 0}"><animate attributeName="x" values="{xs}" keyTimes="{kt}" {loop}/>'
+        body += (f'<clipPath id="c{i}"><rect x="{x:.0f}" y="18" height="60" width="{base}"><animate attributeName="width" values="{ws}" keyTimes="{kt}" {loop}/></rect></clipPath>'
+                 f'<text x="{x:.0f}" y="59" font-family="{MONO}" font-size="{fs}" font-weight="700" fill="url(#ink)" textLength="{width}" lengthAdjust="spacingAndGlyphs" clip-path="url(#c{i})">{line}</text>'
+                 f'<rect x="{x + base + 4:.0f}" y="31" width="3" height="36" fill="{ACC}" opacity="{1 if i == 0 else 0}"><animate attributeName="x" values="{xs}" keyTimes="{kt}" {loop}/>'
                  f'<animate attributeName="opacity" calcMode="discrete" values="{ov}" keyTimes="{ot}" {loop}/></rect>')
     svg("header.svg", w, h, "Turning Ideas into Reality. Welcome to Madhura Lad's little corner of GitHub.",
         f'<defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="60" x2="780" y1="0" y2="0"><stop stop-color="{TEXT}"/><stop offset=".5" stop-color="{TEXT}"/><stop offset="1" stop-color="{ACC}"/></linearGradient>'
         f'<clipPath id="card"><rect width="{w}" height="{h}" rx="18"/></clipPath></defs><g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="{BG}"/>'
-        f'<circle cx="28" cy="26" r="6" fill="{LINE}"/><circle cx="48" cy="26" r="6" fill="{LINE}"/><circle cx="68" cy="26" r="6" fill="{ACC}"/>'
-        f'<text x="{w / 2}" y="76" text-anchor="middle" font-family="{MONO}" font-size="17" fill="{MUTED}">~/madhura/ideas</text>{body}</g>'
+        f'{body}</g>'
         f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{LINE}"/>')
 
 
-def card(name, w, size):
+def portrait(x, y):
+    """Draws the ASCII rows, shading each character and fading the background so the subject stands out."""
+    ramp, shades = " .':-=+*cs#%@", ["#3A3F3C", "#4E544F", "#6C746E", "#949C95", "#C3CAC3", "#F4F6F4"]
+    lines = ""
+    for r, row in enumerate(PORTRAIT.strip("\n").split("\n")):
+        runs = []
+        for c, char in enumerate(row.ljust(64)):
+            distance = ((c - 26) / 22) ** 2 + ((r - 25) / 18) ** 2   # 1.0 is the edge of the subject
+            keep = max(0.3, min(1.0, 1.9 - distance))
+            tone = ramp.index(char) / 12
+            shade = shades[min(5, int(tone ** 1.35 * keep * 6.4))]
+            if runs and runs[-1][0] == shade:
+                runs[-1][1] += char
+            else:
+                runs.append([shade, char])
+        spans = "".join(f'<tspan fill="{shade}">{chars}</tspan>' for shade, chars in runs)
+        lines += f'<text x="{x}" y="{y + (r + 1) * 7.2:.1f}" textLength="268.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{spans}</text>'
+    return f'<g font-family="{MONO}" font-size="7.4" font-weight="700">{lines}</g>'
+
+
+def card(name, w, h, px, cx, top):
     def text(y, value, fs, colour, extra=""):
-        return f'<text x="{w / 2}" y="{y}" font-size="{fs}" fill="{colour}" {extra}>{value}</text>'
+        return f'<text x="{cx}" y="{top + y}" font-size="{fs}" fill="{colour}" {extra}>{value}</text>'
     intro = ["I like turning ideas into working projects,", "trying new tools, and staying curious", "about all kinds of tech."]
-    body = (text(86, "Madhura Lad", 34, TEXT, 'font-weight="700"') + text(118, "Computer Science Engineering", 15, ACC)
-            + text(140, "3rd Year Student", 14, MUTED) + f'<path d="M{w / 2 - 60} 162h120" stroke="{LINE}" stroke-width="2"/>'
-            + "".join(text(196 + i * 25, line, size, TEXT) for i, line in enumerate(intro))
-            + text(292, "focus: AI/ML  ·  mode: learning + building", size - 2, MUTED))
-    svg(name, w, 320, "Madhura Lad, a short introduction",
-        f'<rect x="1" y="1" width="{w - 2}" height="318" rx="16" fill="{BG}" stroke="{LINE}" stroke-width="2"/>{dots()}'
+    body = (text(0, "Madhura Lad", 32, TEXT, 'font-weight="700"') + text(30, "Computer Science Engineering", 15, ACC)
+            + text(52, "3rd Year Student", 14, MUTED) + f'<path d="M{cx - 60} {top + 72}h120" stroke="{LINE}" stroke-width="2"/>'
+            + "".join(text(104 + i * 23, line, 14, TEXT) for i, line in enumerate(intro))
+            + text(190, "focus: AI/ML  ·  mode: learning + building", 12, MUTED))
+    svg(name, w, h, "ASCII portrait and short introduction of Madhura Lad",
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="2"/>{portrait(px, 12)}'
         f'<g font-family="{MONO}" text-anchor="middle">{body}</g>')
 
 
@@ -91,7 +146,7 @@ def layout(phrase):
         if char != " ":
             for stroke in GLYPHS[char].split("|"):
                 points = [tuple(map(int, p.split(","))) for p in stroke.split()]
-                strokes.append([(round(x0 + i * 44 + x * .68, 1), round(82 + y * .68, 1)) for x, y in points])
+                strokes.append([(round(x0 + i * 44 + x * .68, 1), round(106 + y * .68, 1)) for x, y in points])
     return strokes
 
 
@@ -118,7 +173,7 @@ def board():
         frames += [(t + .5, (590, 232)), (t + 2.6, (590, 232))]
         holds.append((t + .5, t + 2.6))
         e = t + 3.0
-        zig = [(70, 86), (160, 126), (260, 86), (350, 126), (440, 86), (540, 126), (640, 100)]
+        zig = [(70, 110), (160, 150), (260, 110), (350, 150), (440, 110), (540, 150), (640, 124)]
         frames += [(e + i * .28, p) for i, p in enumerate(zig)]
         wipes.append([(e + i * .28, x) for i, (x, _) in enumerate(zig[:-1])] + [(e + 6 * .28, 700)])
         t = e + 6 * .28 + .7
@@ -186,17 +241,17 @@ def board():
              f'<circle cy="15" r="11" {paw}/></g>')
     style = ("<style>.blink{animation:bk 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes bk{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}"
              ".tail{animation:tl 2.4s ease-in-out infinite;transform-origin:-30px 292px}@keyframes tl{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}</style>")
-    svg("cat-board.svg", 700, 320, "A cat writes short notes on a board, erasing each one",
-        f'{style}<defs>{clips}</defs><rect x="1" y="1" width="698" height="318" rx="16" fill="{BG}" stroke="{LINE}" stroke-width="2"/>'
-        f'<rect x="44" y="22" width="612" height="236" rx="10" fill="{PANEL}" stroke="{LINE}" stroke-width="4"/>'
+    svg("cat-board.svg", 700, 226, "A cat writes short notes on a board, erasing each one",
+        f'{style}<defs>{clips}</defs><rect x="1" y="83" width="698" height="224" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="2"/>'
+        f'<rect x="44" y="90" width="612" height="168" rx="10" fill="{PANEL}" stroke="{LINE}" stroke-width="4"/>'
         f'<rect x="30" y="256" width="640" height="7" rx="3" fill="{LINE}"/>'
-        f'<g fill="none" stroke="{TEXT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{written}</g>{cat}{arm}{tools}')
+        f'<g fill="none" stroke="{TEXT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{written}</g>{cat}{arm}{tools}', top=82)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     banner()
-    card("profile-card.svg", 840, 17)
-    card("profile-card-mobile.svg", 420, 15)
+    card("profile-card.svg", 720, 300, 14, 506, 61)
+    card("profile-card-mobile.svg", 400, 536, 66, 200, 322)
     (OUT / "divider.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 8" width="840"><rect x="370" y="3" width="100" height="2" rx="1" fill="{ACC}"/></svg>')
     board()

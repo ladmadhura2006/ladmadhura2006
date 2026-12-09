@@ -9,7 +9,7 @@ and building creative applications through code and AI.
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/profile-card-mobile.svg">
-  <img src="./assets/profile-card.svg" width="100%" alt="Madhura Lad, 3rd Year Computer Science Engineering student who likes turning ideas into working projects, trying new tools and staying curious about tech. Focus: AI/ML.">
+  <img src="./assets/profile-card.svg" width="720" alt="ASCII portrait of Madhura Lad, 3rd Year Computer Science Engineering student who likes turning ideas into working projects, trying new tools and staying curious about tech. Focus: AI/ML.">
 </picture>
 
 </div>
@@ -47,7 +47,7 @@ and building creative applications through code and AI.
 <img src="./assets/divider.svg" width="100%" alt="">
 
 <div align="center">
-<img src="./assets/cat-board.svg" width="100%" alt="A cat writes short notes such as HELLO WORLD, STAY CURIOUS and LEARN BY DOING on a board, erasing each one">
+<img src="./assets/cat-board.svg" width="620" alt="A cat writes short notes such as HELLO WORLD, STAY CURIOUS and LEARN BY DOING on a board, erasing each one">
 </div>
 
 <img src="./assets/divider.svg" width="100%" alt="">
@@ -55,7 +55,7 @@ and building creative applications through code and AI.
 ## Contributions
 
 <div align="center">
-<img src="./assets/contributions.svg" width="100%" alt="Madhura's GitHub contribution graph for the last year">
+<img src="./assets/contributions.svg" width="100%" alt="Madhura's GitHub contribution graph for the last year, with a snake eating the contributions">
 </div>
 
 <img src="./assets/divider.svg" width="100%" alt="">
