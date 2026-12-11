@@ -69,3 +69,9 @@ and building creative applications through code and AI.
 <a href="https://github.com/ladmadhura2006"><img src="https://img.shields.io/badge/GitHub-141616?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub"></a>
 
 </div>
+
+<img src="./assets/divider.svg" width="100%" alt="">
+
+<div align="center">
+<img src="https://komarev.com/ghpvc/?username=ladmadhura2006&label=Profile+views&color=2F3B2D&style=for-the-badge" alt="Profile views counter">
+</div>
